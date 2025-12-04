@@ -280,37 +280,37 @@ async function run() {
       }
     });
     // Create Payment Intent API
-    app.post("/create-payment-intent", async (req, res) => {
-      try {
-        const { price } = req.body; // Ensure frontend sends "price"
-        console.log(price);
+    // app.post("/create-payment-intent", async (req, res) => {
+    //   try {
+    //     const { price } = req.body; // Ensure frontend sends "price"
+    //     console.log(price);
 
-        const paymentIntent = await stripe.paymentIntents.create({
-          amount: price * 100, // Convert to cents
-          currency: "usd",
-          payment_method_types: ["card"],
-        });
-        res.send({ clientSecret: paymentIntent.client_secret });
-      } catch (error) {
-        res.status(500).send({ error: error.message });
-      }
-    });
+    //     const paymentIntent = await stripe.paymentIntents.create({
+    //       amount: price * 100, // Convert to cents
+    //       currency: "usd",
+    //       payment_method_types: ["card"],
+    //     });
+    //     res.send({ clientSecret: paymentIntent.client_secret });
+    //   } catch (error) {
+    //     res.status(500).send({ error: error.message });
+    //   }
+    // });
     // Save Payments in Database
-    app.post("/payments", async (req, res) => {
-      try {
-        const { email, price, transactionId } = req.body;
-        const result = await paymentsCollection.insertOne({
-          email,
-          price,
-          transactionId,
-          date: new Date(),
-          status: "paid"
-        });
-        res.send(result);
-      } catch (error) {
-        res.status(500).send({ error: error.message });
-      }
-    });
+    // app.post("/payments", async (req, res) => {
+    //   try {
+    //     const { email, price, transactionId } = req.body;
+    //     const result = await paymentsCollection.insertOne({
+    //       email,
+    //       price,
+    //       transactionId,
+    //       date: new Date(),
+    //       status: "paid"
+    //     });
+    //     res.send(result);
+    //   } catch (error) {
+    //     res.status(500).send({ error: error.message });
+    //   }
+    // });
 
     // Admin stats
     app.get('/admin-stats', verifyToken, verifyAdmin, async (req, res) => {
@@ -335,55 +335,7 @@ async function run() {
   });
   
 
-    //   app.post('/api/favorites', async (req, res) => {
-    //     try {
-    //         const { biodataId } = req.body;
-    //         const result = await favoritesCollection.insertOne({ biodataId });
-    //         res.send({ success: true, insertedId: result.insertedId });
-    //     } catch (error) {
-    //         res.status(500).send({ success: false, message: "Error adding to favorites" });
-    //     }
-    // });
 
-    //   app.post("/favorites/add", async (req, res) => {
-    //     const { userId, bioId } = req.body;
-
-    //     const existing = await favoritesCollection.findOne({ userId, bioId });
-    //     if (existing) {
-    //         return res.status(400).send({ message: "Already in favorites" });
-    //     }
-
-    //     const result = await favoritesCollection.insertOne({ userId, bioId });
-    //     res.send(result);
-    // });
-
-    // app.get("/favorites/:userId", async (req, res) => {
-    //   const userId = req.params.userId;
-
-    //   const favorites = await favoritesCollection
-    //       .find({ userId })
-    //       .toArray();
-
-    //   res.send(favorites);
-    // });
-
-    // app.delete("/favorites/remove/:id", async (req, res) => {
-    //   const id = req.params.id;
-
-    //   const result = await favoritesCollection.deleteOne({ _id: new ObjectId(id) });
-    //   res.send(result);
-    // });
-
-
-    // app.post('/api/contact-requests', async (req, res) => {
-    //   try {
-    //       const { biodataId, email } = req.body;
-    //       const result = await contactRequestsCollection.insertOne({ biodataId, email, status: "pending" });
-    //       res.send({ success: true, insertedId: result.insertedId });
-    //   } catch (error) {
-    //       res.status(500).send({ success: false, message: "Error processing request" });
-    //   }
-    // });
 
 
 
